@@ -20,11 +20,11 @@ all: $(TARGETS)
 
 # Build each src/*.s into obj/*.o respectively
 $(OBJECTS): obj/%.o: src/%.s
-	$(AS) --gstabs $< -o $@
+	$(AS) --gstabs --32 -o $@ $<
 
 # Link each obj/*.o into bin/* respectively
 $(TARGETS): bin/%: obj/%.o
-	$(LD) $< -o $@
+	$(LD) -m elf_i386 -o $@ $< 
 
 # # A phony target to clean up generated files.
 # # Phony targets don't represent actual files and prevent conflicts.
