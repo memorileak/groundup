@@ -27,6 +27,7 @@ _start:
   int $0x80         # software interrupt
 
 
+.type power, @function
 power:
   pushl %ebp            # save old base pointer
   movl %esp, %ebp       # set new base pointer, which is now pointing to the stack address of the old base pointer
