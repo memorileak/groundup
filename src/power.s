@@ -30,7 +30,7 @@ _start:
 .type power, @function
 power:
   pushl %ebp            # save old base pointer
-  movl %esp, %ebp       # set new base pointer, which is now pointing to the stack address of the old base pointer
+  movl %esp, %ebp       # set new base pointer, which is now pointing to the stack address of the old base pointer value
                         # stack now looks like this:
                         # | arg2 (exponent)  | <- ebp + 12
                         # | arg1 (base)      | <- ebp + 8
@@ -46,7 +46,7 @@ power_loop_start:
   cmpl $1, %ecx         # compare exponent with 1. If exponent is 1, we are done
   je end_power          # if exponent == 1, jump to end_power
   movl -4(%ebp), %eax   # copy result to eax
-  imull %ebx, %eax      # result *= base
+  imull %ebx, %eax      # result *= base (eax = eax * ebx)
   movl %eax, -4(%ebp)   # store result back to local variable
   decl %ecx             # exponent--
   jmp power_loop_start  # repeat loop
